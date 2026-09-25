@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="دفتر الضيافة">
+  <rect width="32" height="32" rx="8" fill="#F3EFE6"/>
+  <rect x="1.25" y="1.25" width="29.5" height="29.5" rx="7" fill="none" stroke="#6F6458" stroke-width="1.5"/>
+  <path fill="#6F6458" d="M6.5 10.2h8.4c.55 0 .9.35.9.85v10.1c0-.55-2.1-1.35-4.7-1.35S6.5 20.6 6.5 21.15V11.05c0-.47.35-.85.85-.85z"/>
+  <path fill="#1A1612" d="M17.1 10.2h8.4c.5 0 .85.38.85.85v10.1c0-.55-2.15-1.35-4.75-1.35s-4.5.8-4.5 1.35V11.05c0-.47.4-.85.85-.85z"/>
+  <circle cx="16" cy="19.6" r="5.15" fill="#8F3D32"/>
+  <circle cx="16" cy="19.6" r="2.55" fill="none" stroke="#F3EFE6" stroke-width="1.15"/>
+  <circle cx="16" cy="19.6" r="1.05" fill="#F3EFE6"/>
+</svg>

@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f3efe6;
+  --color-sheet: #faf7f2;
+  --color-ink: #1a1612;
+  --color-muted: #6f6458;
+  --color-line: #e3d6c6;
+  --color-seal: #8f3d32;
+  --color-spine: #3a2a22;
+  --font-sans: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", "Times New Roman", serif;
+  --radius-card: 1.5rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-arabic);
+    line-height: 1.7;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:not(:disabled) {
+    transition:
+      scale 150ms ease-out,
+      background-color 180ms ease-out,
+      color 180ms ease-out,
+      border-color 180ms ease-out;
+  }
+
+  button:active:not(:disabled) {
+    scale: 0.96;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-seal);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 620;
+}
+
+@utility font-arabic {
+  font-family: var(--font-arabic);
+}
+
+html[lang="ar"] .display {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+}
+
+.paper-desk {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(ellipse at 10% -10%, color-mix(in oklab, var(--color-seal) 12%, transparent), transparent 42%),
+    radial-gradient(ellipse at 110% 0%, color-mix(in oklab, var(--color-ink) 6%, transparent), transparent 36%);
+}
+
+.sheet {
+  background: var(--color-sheet);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.field {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-radius: 0.85rem;
+  padding: 0.8rem 0.95rem;
+  font: inherit;
+  line-height: 1.5;
+}
+
+.field::placeholder {
+  color: color-mix(in oklab, var(--color-muted) 80%, transparent);
+}
+
+textarea.field {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+textarea.field.short {
+  min-height: 5.5rem;
+}
+
+.rise {
+  animation: rise 480ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.rise:nth-child(2) {
+  animation-delay: 70ms;
+}
+.rise:nth-child(3) {
+  animation-delay: 140ms;
+}
+.rise:nth-child(4) {
+  animation-delay: 210ms;
+}
+.rise:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .page-turn,
+  .stamp-land {
+    animation: none;
+  }
+
+  button:not(:disabled) {
+    transition: none;
+  }
+}
+
+html[data-lamp="on"] {
+  --color-paper: #241c16;
+  --color-sheet: #31261e;
+  --color-ink: #f4eadc;
+  --color-muted: #cbb8a2;
+  --color-line: #5a4638;
+  --color-seal: #e07a68;
+  --color-spine: #140e0b;
+}
+
+.book {
+  background: var(--color-spine);
+  padding: 0.45rem;
+  border-radius: 1.15rem 1.45rem 1.45rem 1rem;
+  box-shadow: 0 22px 44px -30px color-mix(in oklab, var(--color-ink) 75%, transparent);
+}
+
+.book-spread {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.leaf {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-sheet);
+  border-radius: 0.7rem;
+}
+
+.leaf::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 1.15rem;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: color-mix(in oklab, var(--color-seal) 70%, transparent);
+}
+
+.leaf-pad {
+  position: relative;
+  padding: 1.15rem 1.15rem 1.15rem 2rem;
+}
+
+html[dir="rtl"] .leaf-pad {
+  padding: 1.15rem 2rem 1.15rem 1.15rem;
+}
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  height: 1.6rem;
+  padding-inline: 0.5rem;
+  border: 1.5px solid var(--color-seal);
+  color: var(--color-seal);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  line-height: 1;
+  transform: rotate(-8deg);
+}
+
+.stamp-land {
+  animation: stamp-land 560ms cubic-bezier(0.2, 0.85, 0.2, 1) 220ms both;
+}
+
+.page-turn {
+  transform-origin: 0% 50%;
+  animation: page-turn 680ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+html[dir="rtl"] .page-turn {
+  transform-origin: 100% 50%;
+  animation-name: page-turn-rtl;
+}
+
+@keyframes page-turn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-26deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes page-turn-rtl {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(26deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes stamp-land {
+  0% {
+    opacity: 0;
+    transform: rotate(-26deg) scale(1.7);
+  }
+  68% {
+    opacity: 1;
+    transform: rotate(-4deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+.host-note {
+  margin-top: 0.75rem;
+  border-top: 1px dashed var(--color-line);
+  padding-top: 0.55rem;
+  color: var(--color-muted);
+}
+
+.leaf li[id^="entry-"] {
+  scroll-margin-block: 5.5rem;
+}
+
+.dog-ear {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .book {
+    padding: 0.7rem;
+  }
+
+  .book-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.15rem minmax(0, 1fr);
+    gap: 0;
+    align-items: stretch;
+    min-height: 40rem;
+  }
+
+  .spine {
+    background: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-spine) 70%, var(--color-ink)),
+      var(--color-spine) 42%,
+      color-mix(in oklab, var(--color-seal) 28%, var(--color-spine)) 50%,
+      var(--color-spine) 58%,
+      color-mix(in oklab, var(--color-spine) 55%, black)
+    );
+  }
+
+  .leaf {
+    border-radius: 0.35rem;
+    min-height: 40rem;
+  }
+
+  .leaf-end .dog-ear {
+    display: block;
+    position: absolute;
+    inset-inline-end: 0;
+    top: 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    background: linear-gradient(
+      to bottom left,
+      transparent 50%,
+      color-mix(in oklab, var(--color-line) 90%, var(--color-ink)) 50%
+    );
+  }
+
+  html[dir="rtl"] .leaf-end .dog-ear {
+    background: linear-gradient(
+      to bottom right,
+      transparent 50%,
+      color-mix(in oklab, var(--color-line) 90%, var(--color-ink)) 50%
+    );
+  }
+}
