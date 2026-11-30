@@ -64,7 +64,10 @@ export function formatCount(n: number, lang: Lang): string {
 }
 
 export function formatWhen(value: string, lang: Lang): string {
-  const date = new Date(value.includes("T") ? value : value.replace(" ", "T"));
+  let v = value.includes("T") ? value : value.replace(" ", "T");
+  v = v.replace(/([+-]\d{2})$/, "$1:00");
+  if (!/(Z|[+-]\d{2}:\d{2})$/.test(v)) v += "Z";
+  const date = new Date(v);
   if (Number.isNaN(date.getTime())) return value;
   return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : "en-GB", {
     day: "numeric",
